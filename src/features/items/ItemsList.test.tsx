@@ -2,6 +2,7 @@ import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { Route, Routes, useLocation } from 'react-router'
 import { setMockConfig } from '../../api/config'
+import { db } from '../../api/db'
 import { renderWithProviders } from '../../test/render'
 import { OrderPage } from '../order/OrderPage'
 
@@ -75,6 +76,15 @@ describe('Prasadam items list', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Clear search' }))
     expect(search).toHaveValue('')
     expect(await screen.findByText('Aravana')).toBeInTheDocument()
+  })
+
+  it('says a temple has no prasadam when it has no active items and the search is blank', async () => {
+    db.items = db.items.map((item) => (item.templeId === 'sabarimala' ? { ...item, active: false } : item))
+    renderPage()
+    expect(await screen.findByText('No prasadam available at this temple')).toBeInTheDocument()
+    expect(screen.queryByText('No prasadam matches your search')).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Choose another temple' }))
+    expect(screen.getByRole('combobox', { name: 'Temple' })).toHaveFocus()
   })
 
   it('shows an error and recovers after Try again when items fail', async () => {

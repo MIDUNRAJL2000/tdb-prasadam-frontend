@@ -2,6 +2,7 @@ import { Card } from '../../components/Card'
 import { Skeleton } from '../../components/Skeleton'
 import { StatusMessage } from '../../components/StatusMessage'
 import { formatRupees } from '../../lib/format'
+import { TEMPLE_SELECT_ID } from './TempleSelect'
 import { useItems } from './useItems'
 
 interface ItemsListProps {
@@ -28,6 +29,18 @@ export function ItemsList({ templeId, search, onClearSearch }: ItemsListProps) {
 
   const term = search.trim().toLowerCase()
   const items = itemsQuery.data.filter((item) => item.name.toLowerCase().includes(term))
+
+  if (items.length === 0 && term === '') {
+    return (
+      <StatusMessage
+        kind="empty"
+        title="No prasadam available at this temple"
+        message="Pick another temple to see its prasadam."
+        actionLabel="Choose another temple"
+        onAction={() => document.getElementById(TEMPLE_SELECT_ID)?.focus()}
+      />
+    )
+  }
 
   if (items.length === 0) {
     return (
