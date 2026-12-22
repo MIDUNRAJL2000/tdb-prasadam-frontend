@@ -89,6 +89,7 @@ List orders in pages, filter by collection date and status, search by phone, and
 ### P5: Improve mobile layout and accessibility
 Work at 360 px wide and with the keyboard alone, with labelled fields, announced errors and enough contrast.
 
+- Pull request: [#10](https://github.com/MIDUNRAJL2000/tdb-prasadam-frontend/pull/10)
 - A "Skip to main content" link is the first stop on Tab; every control shows a 3 px focus outline and is at least 44 x 44 px.
 - Field errors use `aria-invalid`, `aria-describedby` and `role="alert"`; on submit, focus moves to the first invalid field.
 - Focus moves to the "Order placed" heading after an order is placed and to the error message after a failure.
