@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react'
+import { cleanup, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { setMockConfig } from '../../api/config'
 import { createOrder } from '../../api/orders'
@@ -228,9 +228,10 @@ describe('Placing an order', () => {
     await addItemAndFill()
     await placeOrder()
     await screen.findByRole('heading', { name: 'Order placed' })
+    cleanup()
     renderWithProviders(<OrderPage />)
-    expect(screen.getAllByRole('heading', { name: 'Order placed' })).toHaveLength(2)
-    await userEvent.click(screen.getAllByRole('button', { name: 'Place another order' })[1] as HTMLElement)
+    expect(screen.getAllByRole('heading', { name: 'Order placed' })).toHaveLength(1)
+    await userEvent.click(screen.getByRole('button', { name: 'Place another order' }))
     expect(await screen.findAllByText('Aravana')).not.toHaveLength(0)
     expect(screen.getByRole('textbox', { name: 'Devotee name' })).toHaveValue('')
   })
