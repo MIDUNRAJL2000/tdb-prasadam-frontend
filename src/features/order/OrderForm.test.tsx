@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { setMockConfig } from '../../api/config'
 import { todayIso, toIsoDate } from '../../lib/format'
@@ -14,7 +14,7 @@ async function renderPage() {
   const onSubmitOrder = vi.fn()
   renderWithProviders(<OrderPage onSubmitOrder={onSubmitOrder} />)
   await screen.findByText('Aravana')
-  await screen.findByRole('combobox', { name: 'Collection counter' })
+  await waitFor(() => expect(screen.getByRole('combobox', { name: 'Collection counter' })).toBeEnabled())
   return onSubmitOrder
 }
 
@@ -113,7 +113,19 @@ describe('Order form', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Could not load collection counters')
     setMockConfig('counters', { failureRate: 0 })
     await userEvent.click(screen.getByRole('button', { name: 'Try again' }))
-    expect(await screen.findByRole('combobox', { name: 'Collection counter' })).toBeInTheDocument()
+    await waitFor(() => expect(screen.getByRole('combobox', { name: 'Collection counter' })).toBeEnabled())
+  })
+
+  it('shows the counter field disabled while counters load and still reports its error', async () => {
+    setMockConfig('counters', { minDelayMs: 10_000, maxDelayMs: 10_000 })
+    renderWithProviders(<OrderPage />)
+    await screen.findByText('Aravana')
+    expect(screen.getByRole('status', { name: 'Loading counters' })).toBeInTheDocument()
+    const counter = screen.getByRole('combobox', { name: 'Collection counter' })
+    expect(counter).toBeDisabled()
+    await userEvent.click(screen.getByRole('button', { name: 'Add Aravana to cart' }))
+    await placeOrder()
+    expect(counter).toHaveAccessibleDescription('Choose a collection counter')
   })
 
   it('resets the counter when the temple changes', async () => {

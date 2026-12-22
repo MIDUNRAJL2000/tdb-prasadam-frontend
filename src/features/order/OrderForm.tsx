@@ -106,6 +106,21 @@ export function OrderForm({ templeId, onSubmit }: OrderFormProps) {
             {...register('phone')}
           />
         </Field>
+        <Field name="counterId" label="Collection counter" error={errors.counterId}>
+          <select
+            disabled={!countersQuery.isSuccess}
+            className={inputClasses}
+            {...fieldA11y('counterId', errors.counterId)}
+            {...register('counterId')}
+          >
+            <option value="">Choose a counter</option>
+            {countersQuery.data?.map((counter) => (
+              <option key={counter.id} value={counter.id}>
+                {counter.name}
+              </option>
+            ))}
+          </select>
+        </Field>
         {countersQuery.isPending && <Skeleton count={1} label="Loading counters" />}
         {countersQuery.isError && (
           <StatusMessage
@@ -115,18 +130,6 @@ export function OrderForm({ templeId, onSubmit }: OrderFormProps) {
             actionLabel="Try again"
             onAction={() => void countersQuery.refetch()}
           />
-        )}
-        {countersQuery.isSuccess && (
-          <Field name="counterId" label="Collection counter" error={errors.counterId}>
-            <select className={inputClasses} {...fieldA11y('counterId', errors.counterId)} {...register('counterId')}>
-              <option value="">Choose a counter</option>
-              {countersQuery.data.map((counter) => (
-                <option key={counter.id} value={counter.id}>
-                  {counter.name}
-                </option>
-              ))}
-            </select>
-          </Field>
         )}
         <Field name="collectionDate" label="Collection date" error={errors.collectionDate}>
           <input
