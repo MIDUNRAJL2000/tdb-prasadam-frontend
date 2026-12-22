@@ -1,6 +1,7 @@
 import { cleanup, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { setMockConfig } from '../../api/config'
+import type { Order } from '../../api/types'
 import { createOrder } from '../../api/orders'
 import { formatDate, formatRupees, todayIso, toIsoDate } from '../../lib/format'
 import { renderWithProviders } from '../../test/render'
@@ -215,7 +216,7 @@ describe('Placing an order', () => {
     await placeOrder()
     const confirmation = await screen.findByRole('region', { name: 'Order placed' })
     expect(screen.getByRole('heading', { name: 'Order placed' })).toHaveFocus()
-    const order = await createOrderSpy.mock.results[0]?.value
+    const order = await (createOrderSpy.mock.results[0]?.value as Promise<Order>)
     expect(confirmation).toHaveTextContent(order.orderNumber)
     expect(confirmation).toHaveTextContent(counterName)
     expect(confirmation).toHaveTextContent(formatDate(todayIso()))
