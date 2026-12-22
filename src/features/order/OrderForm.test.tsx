@@ -253,5 +253,4 @@ describe('Placing an order', () => {
     await placeOrder()
     expect(await screen.findByText(/Could not place the order/)).toHaveFocus()
   })
-
 })
