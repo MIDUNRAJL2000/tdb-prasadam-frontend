@@ -81,6 +81,11 @@ Place the order once even on double click, keep everything on failure, and show 
 ### P4: Add orders list for counter staff
 List orders in pages, filter by collection date and status, search by phone, and cancel an order after confirming.
 
+- `/orders` shows 10 orders per page with collection date, devotee name, items, total and status.
+- Filters and page live in the URL (`date`, `status`, `phone`, `page`), so a refresh keeps them; any filter change goes back to page 1 and a page past the end moves to the last page.
+- Phone search waits 300 ms after typing; the query key holds every filter, so an older response never replaces a newer one.
+- Only confirmed orders can be cancelled, after an inline "Yes, cancel order" / "Keep order" step; the button shows "Cancelling..." and is disabled while the request runs, and a failure shows an error on that order.
+
 ### P5: Improve mobile layout and accessibility
 Work at 360 px wide and with the keyboard alone, with labelled fields, announced errors and enough contrast.
 
