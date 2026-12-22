@@ -236,4 +236,22 @@ describe('Placing an order', () => {
     expect(await screen.findAllByText('Aravana')).not.toHaveLength(0)
     expect(screen.getByRole('textbox', { name: 'Devotee name' })).toHaveValue('')
   })
+
+  it('moves focus to the first invalid field and announces field errors', async () => {
+    await renderPage()
+    await userEvent.click(screen.getByRole('button', { name: 'Add Aravana to cart' }))
+    await placeOrder()
+    expect(screen.getByRole('textbox', { name: 'Devotee name' })).toHaveFocus()
+    expect(screen.getAllByRole('alert').map((alert) => alert.textContent)).toContain('Enter the devotee name')
+  })
+
+  it('moves focus to the error message when placing the order fails', async () => {
+    await renderPage()
+    await userEvent.click(screen.getByRole('button', { name: 'Add Aravana to cart' }))
+    await fillValidForm()
+    setMockConfig('createOrder', { failureRate: 1 })
+    await placeOrder()
+    expect(await screen.findByText(/Could not place the order/)).toHaveFocus()
+  })
+
 })

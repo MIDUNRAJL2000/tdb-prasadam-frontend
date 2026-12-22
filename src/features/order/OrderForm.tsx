@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { useForm, type FieldError } from 'react-hook-form'
 import type { Order } from '../../api/types'
 import { Button } from '../../components/Button'
@@ -44,7 +44,7 @@ function Field({ name, label, error, children }: FieldProps) {
       </label>
       {children}
       {error && (
-        <p id={`${name}-error`} className="text-sm text-danger">
+        <p id={`${name}-error`} role="alert" className="text-sm text-danger">
           {error.message}
         </p>
       )}
@@ -57,6 +57,7 @@ export function OrderForm({ templeId, onPlaced }: OrderFormProps) {
   const countersQuery = useCounters(templeId)
   const { placeOrder, isPending, error } = usePlaceOrder(templeId, onPlaced)
   const [showEmptyCart, setShowEmptyCart] = useState(false)
+  const placeErrorRef = useRef<HTMLParagraphElement>(null)
   const {
     register,
     handleSubmit,
@@ -75,6 +76,10 @@ export function OrderForm({ templeId, onPlaced }: OrderFormProps) {
       }),
     [subscribe, templeId],
   )
+
+  useEffect(() => {
+    if (error) placeErrorRef.current?.focus()
+  }, [error])
 
   function submit(event: FormEvent<HTMLFormElement>) {
     const cartIsEmpty = lines.length === 0
@@ -149,7 +154,7 @@ export function OrderForm({ templeId, onPlaced }: OrderFormProps) {
           </p>
         )}
         {error && !isPending && (
-          <p role="alert" className="text-danger">
+          <p ref={placeErrorRef} tabIndex={-1} role="alert" className="text-danger">
             Could not place the order. {error.message}
           </p>
         )}
