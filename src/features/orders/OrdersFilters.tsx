@@ -17,6 +17,12 @@ const fieldClass = 'min-h-11 w-full min-w-0 rounded-lg border border-line bg-sur
 
 export function OrdersFilters({ date, status, phone, onChange, onClear }: OrdersFiltersProps) {
   const [phoneInput, setPhoneInput] = useState(phone)
+  const [syncedPhone, setSyncedPhone] = useState(phone)
+
+  if (phone !== syncedPhone) {
+    setSyncedPhone(phone)
+    setPhoneInput(phone)
+  }
 
   useEffect(() => {
     if (phoneInput === phone) return
