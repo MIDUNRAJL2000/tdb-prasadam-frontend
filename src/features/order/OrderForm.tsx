@@ -57,18 +57,21 @@ export function OrderForm({ templeId, onSubmit }: OrderFormProps) {
   const {
     register,
     handleSubmit,
-    watch,
-    getValues,
+    subscribe,
     formState: { errors },
   } = useForm<OrderFormInput, unknown, OrderFormValues>({
     resolver: zodResolver(orderSchema),
     defaultValues: loadOrderDraft(templeId),
   })
 
-  useEffect(() => {
-    const subscription = watch(() => saveOrderDraft(templeId, getValues()))
-    return () => subscription.unsubscribe()
-  }, [watch, getValues, templeId])
+  useEffect(
+    () =>
+      subscribe({
+        formState: { values: true },
+        callback: ({ values }) => saveOrderDraft(templeId, values),
+      }),
+    [subscribe, templeId],
+  )
 
   function submit(event: FormEvent<HTMLFormElement>) {
     const cartIsEmpty = lines.length === 0
