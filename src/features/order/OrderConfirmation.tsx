@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import type { Order } from '../../api/types'
 import { Button } from '../../components/Button'
 import { Card } from '../../components/Card'
@@ -9,10 +10,16 @@ interface OrderConfirmationProps {
 }
 
 export function OrderConfirmation({ order, onPlaceAnother }: OrderConfirmationProps) {
+  const headingRef = useRef<HTMLHeadingElement>(null)
+
+  useEffect(() => {
+    headingRef.current?.focus()
+  }, [])
+
   return (
     <Card role="region" aria-labelledby="confirmation-heading">
       <div role="status" className="grid gap-3">
-        <h2 id="confirmation-heading" className="text-xl font-bold text-success">
+        <h2 ref={headingRef} id="confirmation-heading" tabIndex={-1} className="text-xl font-bold text-success">
           Order placed
         </h2>
         <dl className="grid gap-2 sm:grid-cols-[auto_1fr] sm:gap-x-4">

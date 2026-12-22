@@ -214,6 +214,7 @@ describe('Placing an order', () => {
     const counterName = counter.selectedOptions[0]?.textContent ?? ''
     await placeOrder()
     const confirmation = await screen.findByRole('region', { name: 'Order placed' })
+    expect(screen.getByRole('heading', { name: 'Order placed' })).toHaveFocus()
     const order = await createOrderSpy.mock.results[0]?.value
     expect(confirmation).toHaveTextContent(order.orderNumber)
     expect(confirmation).toHaveTextContent(counterName)
