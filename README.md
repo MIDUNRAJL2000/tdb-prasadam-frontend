@@ -72,6 +72,10 @@ Add items to a cart that survives a refresh, see the total in rupees, and fill a
 
 ### P3: Place order with confirmation
 Place the order once even on double click, keep everything on failure, and show a confirmation on success.
+- Code: `src/features/order/usePlaceOrder.ts` (TanStack Query mutation), `OrderConfirmation.tsx`, `confirmationStorage.ts`.
+- A ref guard plus a disabled "Placing order..." button stops double submits; `createOrder` is called once.
+- On failure the cart and form stay as they were and the server message shows in an alert; pressing Place order again retries.
+- On success the cart for that temple and the form draft are cleared, `orders` queries are refreshed, and the confirmation (order number, counter, date, total) is kept in session storage until "Place another order".
 
 ### P4: Add orders list for counter staff
 List orders in pages, filter by collection date and status, search by phone, and cancel an order after confirming.
