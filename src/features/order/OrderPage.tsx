@@ -1,4 +1,5 @@
 import { useSearchParams } from 'react-router'
+import { Cart } from '../cart/Cart'
 import { Skeleton } from '../../components/Skeleton'
 import { StatusMessage } from '../../components/StatusMessage'
 import { ItemSearch } from '../items/ItemSearch'
@@ -46,7 +47,10 @@ export function OrderPage() {
             <TempleSelect temples={temples} value={templeId} onChange={(id) => updateParam('temple', id)} />
             <ItemSearch value={search} onChange={(query) => updateParam('q', query)} />
           </div>
-          <ItemsList templeId={templeId} search={search} onClearSearch={() => updateParam('q', '')} />
+          <div className="grid gap-4 lg:grid-cols-[2fr_1fr] lg:items-start">
+            <ItemsList templeId={templeId} search={search} onClearSearch={() => updateParam('q', '')} />
+            <Cart templeId={templeId} />
+          </div>
         </>
       )}
     </section>
