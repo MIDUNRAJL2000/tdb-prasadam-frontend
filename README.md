@@ -81,6 +81,7 @@ Place the order once even on double click, keep everything on failure, and show 
 ### P4: Add orders list for counter staff
 List orders in pages, filter by collection date and status, search by phone, and cancel an order after confirming.
 
+- Pull request: [#7](https://github.com/MIDUNRAJL2000/tdb-prasadam-frontend/pull/7)
 - `/orders` shows 10 orders per page with collection date, devotee name, items, total and status.
 - Filters and page live in the URL (`date`, `status`, `phone`, `page`), so a refresh keeps them; any filter change goes back to page 1 and a page past the end moves to the last page.
 - Phone search waits 300 ms after typing; the query key holds every filter, so an older response never replaces a newer one.
