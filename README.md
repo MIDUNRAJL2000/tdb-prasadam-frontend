@@ -63,6 +63,11 @@ Pick a temple, see its active prasadam items with prices, search by name, with l
 
 ### P2: Add cart and order form
 Add items to a cart that survives a refresh, see the total in rupees, and fill a validated order form.
+- Code: `src/features/cart/` (zustand store with `persist`), `src/features/order/OrderForm.tsx` and `orderSchema.ts` (React Hook Form with Zod).
+- One cart per temple, kept in local storage under `prasadam-cart`. Quantity runs from 1 to 20 per item.
+- The form draft (name, phone, counter, date) is kept in local storage. The counter resets when the temple changes.
+- Phone: 10 digits starting 6-9, spaces ignored. Date: today or later, using the device's local date.
+- A valid submit with a non-empty cart calls the form's `onSubmit`; placing the order comes in P3.
 
 ### P3: Place order with confirmation
 Place the order once even on double click, keep everything on failure, and show a confirmation on success.
