@@ -9,6 +9,7 @@ export function ItemSearch({ value, onChange }: ItemSearchProps) {
       Search prasadam
       <input
         type="search"
+        name="search"
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder="e.g. Aravana"
