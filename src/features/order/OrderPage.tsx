@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { Cart } from '../cart/Cart'
 import { Skeleton } from '../../components/Skeleton'
@@ -6,14 +7,12 @@ import { ItemSearch } from '../items/ItemSearch'
 import { ItemsList } from '../items/ItemsList'
 import { TempleSelect } from '../items/TempleSelect'
 import { OrderForm } from './OrderForm'
-import type { OrderFormValues } from './orderSchema'
+import { clearConfirmation, loadConfirmation } from './confirmationStorage'
+import { OrderConfirmation } from './OrderConfirmation'
 import { useTemples } from '../items/useTemples'
 
-interface OrderPageProps {
-  onSubmitOrder?: (values: OrderFormValues) => void
-}
-
-export function OrderPage({ onSubmitOrder = () => undefined }: OrderPageProps) {
+export function OrderPage() {
+  const [confirmation, setConfirmation] = useState(loadConfirmation)
   const [searchParams, setSearchParams] = useSearchParams()
   const templesQuery = useTemples()
   const search = searchParams.get('q') ?? ''
@@ -47,7 +46,16 @@ export function OrderPage({ onSubmitOrder = () => undefined }: OrderPageProps) {
           onAction={() => void templesQuery.refetch()}
         />
       )}
-      {templeId && (
+      {confirmation && (
+        <OrderConfirmation
+          order={confirmation}
+          onPlaceAnother={() => {
+            clearConfirmation()
+            setConfirmation(null)
+          }}
+        />
+      )}
+      {!confirmation && templeId && (
         <>
           <div className="grid gap-3 sm:grid-cols-2">
             <TempleSelect temples={temples} value={templeId} onChange={(id) => updateParam('temple', id)} />
@@ -57,7 +65,7 @@ export function OrderPage({ onSubmitOrder = () => undefined }: OrderPageProps) {
             <ItemsList templeId={templeId} search={search} onClearSearch={() => updateParam('q', '')} />
             <div className="grid gap-4">
               <Cart templeId={templeId} />
-              <OrderForm key={templeId} templeId={templeId} onSubmit={onSubmitOrder} />
+              <OrderForm key={templeId} templeId={templeId} onPlaced={setConfirmation} />
             </div>
           </div>
         </>
