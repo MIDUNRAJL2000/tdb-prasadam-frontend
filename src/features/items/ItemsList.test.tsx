@@ -32,7 +32,7 @@ async function findItemNames() {
   const list = await screen.findByRole('list', { name: 'Prasadam items' })
   return within(list)
     .getAllByRole('listitem')
-    .map((item) => item.textContent)
+    .map((item) => item.textContent?.replace('Add to cart', ''))
 }
 
 describe('Prasadam items list', () => {
