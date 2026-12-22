@@ -5,9 +5,15 @@ import { StatusMessage } from '../../components/StatusMessage'
 import { ItemSearch } from '../items/ItemSearch'
 import { ItemsList } from '../items/ItemsList'
 import { TempleSelect } from '../items/TempleSelect'
+import { OrderForm } from './OrderForm'
+import type { OrderFormValues } from './orderSchema'
 import { useTemples } from '../items/useTemples'
 
-export function OrderPage() {
+interface OrderPageProps {
+  onSubmitOrder?: (values: OrderFormValues) => void
+}
+
+export function OrderPage({ onSubmitOrder = () => undefined }: OrderPageProps) {
   const [searchParams, setSearchParams] = useSearchParams()
   const templesQuery = useTemples()
   const search = searchParams.get('q') ?? ''
@@ -49,7 +55,10 @@ export function OrderPage() {
           </div>
           <div className="grid gap-4 lg:grid-cols-[2fr_1fr] lg:items-start">
             <ItemsList templeId={templeId} search={search} onClearSearch={() => updateParam('q', '')} />
-            <Cart templeId={templeId} />
+            <div className="grid gap-4">
+              <Cart templeId={templeId} />
+              <OrderForm key={templeId} templeId={templeId} onSubmit={onSubmitOrder} />
+            </div>
           </div>
         </>
       )}
