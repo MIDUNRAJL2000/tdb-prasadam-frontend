@@ -9,6 +9,7 @@ interface CartState {
   addItem: (item: PrasadamItem) => void
   changeQuantity: (templeId: string, itemId: string, delta: number) => void
   removeLine: (templeId: string, itemId: string) => void
+  clearCart: (templeId: string) => void
 }
 
 const noLines: OrderLine[] = []
@@ -45,6 +46,7 @@ export const useCartStore = create<CartState>()(
         set(({ carts }) => ({
           carts: { ...carts, [templeId]: (carts[templeId] ?? noLines).filter((line) => line.itemId !== itemId) },
         })),
+      clearCart: (templeId) => set(({ carts }) => ({ carts: { ...carts, [templeId]: noLines } })),
     }),
     { name: 'prasadam-cart', partialize: ({ carts }) => ({ carts }) },
   ),
