@@ -39,11 +39,11 @@ export function OrdersFilters({ date, status, phone, onChange, onClear }: Orders
     <form role="search" aria-label="Filter orders" className="grid gap-3 sm:grid-cols-[1fr_1fr_1fr_auto] sm:items-end" onSubmit={(event) => event.preventDefault()}>
       <label className="grid min-w-0 gap-1 font-semibold">
         Collection date
-        <input type="date" className={fieldClass} value={date} onChange={(event) => onChange('date', event.target.value)} />
+        <input type="date" name="date" className={fieldClass} value={date} onChange={(event) => onChange('date', event.target.value)} />
       </label>
       <label className="grid min-w-0 gap-1 font-semibold">
         Status
-        <select className={fieldClass} value={status ?? ''} onChange={(event) => onChange('status', event.target.value)}>
+        <select name="status" className={fieldClass} value={status ?? ''} onChange={(event) => onChange('status', event.target.value)}>
           <option value="">All</option>
           {Object.entries(statusLabels).map(([value, label]) => (
             <option key={value} value={value}>
@@ -54,7 +54,7 @@ export function OrdersFilters({ date, status, phone, onChange, onClear }: Orders
       </label>
       <label className="grid min-w-0 gap-1 font-semibold">
         Phone number
-        <input type="search" inputMode="numeric" className={fieldClass} value={phoneInput} onChange={(event) => setPhoneInput(event.target.value)} />
+        <input type="search" name="phone" inputMode="numeric" className={fieldClass} value={phoneInput} onChange={(event) => setPhoneInput(event.target.value)} />
       </label>
       <Button variant="secondary" onClick={clear}>
         Clear filters

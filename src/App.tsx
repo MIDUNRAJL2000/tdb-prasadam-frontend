@@ -8,6 +8,12 @@ const navLinkClass = ({ isActive }: { isActive: boolean }) =>
 export default function App() {
   return (
     <div className="min-h-screen">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-10 focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-lg focus:bg-surface focus:px-4 focus:font-semibold focus:text-brand"
+      >
+        Skip to main content
+      </a>
       <header className="border-b border-line bg-surface">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-3">
           <p className="text-lg font-bold text-brand">TDB Prasadam</p>
@@ -27,7 +33,7 @@ export default function App() {
           </nav>
         </div>
       </header>
-      <main id="main" className="mx-auto max-w-5xl px-4 py-6">
+      <main id="main" tabIndex={-1} className="mx-auto max-w-5xl px-4 py-6">
         <Routes>
           <Route path="/" element={<OrderPage />} />
           <Route path="/orders" element={<OrdersPage />} />

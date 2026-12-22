@@ -81,6 +81,7 @@ Place the order once even on double click, keep everything on failure, and show 
 ### P4: Add orders list for counter staff
 List orders in pages, filter by collection date and status, search by phone, and cancel an order after confirming.
 
+- Pull request: [#7](https://github.com/MIDUNRAJL2000/tdb-prasadam-frontend/pull/7)
 - `/orders` shows 10 orders per page with collection date, devotee name, items, total and status.
 - Filters and page live in the URL (`date`, `status`, `phone`, `page`), so a refresh keeps them; any filter change goes back to page 1 and a page past the end moves to the last page.
 - Phone search waits 300 ms after typing; the query key holds every filter, so an older response never replaces a newer one.
@@ -88,6 +89,13 @@ List orders in pages, filter by collection date and status, search by phone, and
 
 ### P5: Improve mobile layout and accessibility
 Work at 360 px wide and with the keyboard alone, with labelled fields, announced errors and enough contrast.
+
+- Pull request: [#10](https://github.com/MIDUNRAJL2000/tdb-prasadam-frontend/pull/10)
+- A "Skip to main content" link is the first stop on Tab; every control shows a 3 px focus outline and is at least 44 x 44 px.
+- Field errors use `aria-invalid`, `aria-describedby` and `role="alert"`; on submit, focus moves to the first invalid field.
+- Focus moves to the "Order placed" heading after an order is placed and to the error message after a failure.
+- `OrderFlow.keyboard.test.tsx` places a whole order with Tab, Enter and typing only.
+- Contrast (WCAG AA): ink 16.6:1, muted 7.2:1, brand 7.3:1, white on brand 7.3:1, danger 6.5:1, success 7.1:1, input borders 4.8:1, focus ring 6.3:1.
 
 ## Libraries
 
