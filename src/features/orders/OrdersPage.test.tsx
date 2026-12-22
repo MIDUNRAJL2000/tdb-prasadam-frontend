@@ -101,8 +101,11 @@ describe('OrdersPage', () => {
   it('shows an empty state that clears the filters', async () => {
     const user = userEvent.setup()
     renderOrders('/orders?phone=1234567')
-    expect(await screen.findByText('No orders match these filters')).toBeInTheDocument()
-    await user.click(screen.getAllByRole('button', { name: 'Clear filters' })[1])
+    await screen.findByText('No orders match these filters')
+    const [emptyState] = screen
+      .getAllByRole('status')
+      .filter((element) => within(element).queryByText('No orders match these filters'))
+    await user.click(within(emptyState).getByRole('button', { name: 'Clear filters' }))
     expect(await orderNames()).toHaveLength(10)
     expect(screen.getByLabelText('Phone number')).toHaveValue('')
   })
