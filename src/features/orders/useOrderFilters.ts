@@ -1,3 +1,4 @@
+import { useCallback } from 'react'
 import { useSearchParams } from 'react-router'
 import type { OrderStatus } from '../../api/types'
 
@@ -21,23 +22,30 @@ function readPage(value: string | null) {
 export function useOrderFilters() {
   const [params, setParams] = useSearchParams()
 
-  const update = (changes: Record<string, string>) =>
-    setParams(
-      (current) => {
-        const next = new URLSearchParams(current)
-        Object.entries(changes).forEach(([key, value]) => (value ? next.set(key, value) : next.delete(key)))
-        return next
-      },
-      { replace: true },
-    )
+  const update = useCallback(
+    (changes: Record<string, string>) =>
+      setParams(
+        (current) => {
+          const next = new URLSearchParams(current)
+          Object.entries(changes).forEach(([key, value]) => (value ? next.set(key, value) : next.delete(key)))
+          return next
+        },
+        { replace: true },
+      ),
+    [setParams],
+  )
+
+  const setFilter = useCallback((name: FilterName, value: string) => update({ [name]: value, page: '' }), [update])
+  const setPage = useCallback((page: number) => update({ page: page > 1 ? String(page) : '' }), [update])
+  const clearFilters = useCallback(() => setParams(new URLSearchParams(), { replace: true }), [setParams])
 
   return {
     date: params.get('date') ?? '',
     status: readStatus(params.get('status')),
     phone: params.get('phone') ?? '',
     page: readPage(params.get('page')),
-    setFilter: (name: FilterName, value: string) => update({ [name]: value, page: '' }),
-    setPage: (page: number) => update({ page: page > 1 ? String(page) : '' }),
-    clearFilters: () => setParams(new URLSearchParams(), { replace: true }),
+    setFilter,
+    setPage,
+    clearFilters,
   }
 }
