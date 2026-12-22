@@ -1,0 +1,56 @@
+import { Card } from '../../components/Card'
+import { Skeleton } from '../../components/Skeleton'
+import { StatusMessage } from '../../components/StatusMessage'
+import { formatRupees } from '../../lib/format'
+import { useItems } from './useItems'
+
+interface ItemsListProps {
+  templeId: string
+  search: string
+  onClearSearch: () => void
+}
+
+export function ItemsList({ templeId, search, onClearSearch }: ItemsListProps) {
+  const itemsQuery = useItems(templeId)
+
+  if (itemsQuery.isPending) return <Skeleton count={4} />
+  if (itemsQuery.isError) {
+    return (
+      <StatusMessage
+        kind="error"
+        title="Could not load prasadam items"
+        message={itemsQuery.error.message}
+        actionLabel="Try again"
+        onAction={() => void itemsQuery.refetch()}
+      />
+    )
+  }
+
+  const term = search.trim().toLowerCase()
+  const items = itemsQuery.data.filter((item) => item.name.toLowerCase().includes(term))
+
+  if (items.length === 0) {
+    return (
+      <StatusMessage
+        kind="empty"
+        title="No prasadam matches your search"
+        message={`Nothing found for "${search.trim()}".`}
+        actionLabel="Clear search"
+        onAction={onClearSearch}
+      />
+    )
+  }
+
+  return (
+    <ul aria-label="Prasadam items" className="grid gap-3 sm:grid-cols-2">
+      {items.map((item) => (
+        <li key={item.id}>
+          <Card className="flex items-center justify-between gap-3">
+            <span className="font-semibold">{item.name}</span>
+            <span className="text-brand font-bold">{formatRupees(item.price)}</span>
+          </Card>
+        </li>
+      ))}
+    </ul>
+  )
+}
