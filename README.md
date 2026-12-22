@@ -68,10 +68,15 @@ Add items to a cart that survives a refresh, see the total in rupees, and fill a
 - One cart per temple, kept in local storage under `prasadam-cart`. Quantity runs from 1 to 20 per item.
 - The form draft (name, phone, counter, date) is kept in local storage. The counter resets when the temple changes.
 - Phone: 10 digits starting 6-9, spaces ignored. Date: today or later, using the device's local date.
-- A valid submit with a non-empty cart calls the form's `onSubmit`; placing the order comes in P3.
+- A valid submit with a non-empty cart places the order (see P3).
 
 ### P3: Place order with confirmation
 Place the order once even on double click, keep everything on failure, and show a confirmation on success.
+- Pull request: [#9](https://github.com/MIDUNRAJL2000/tdb-prasadam-frontend/pull/9)
+- Code: `src/features/order/usePlaceOrder.ts` (TanStack Query mutation), `OrderConfirmation.tsx`, `confirmationStorage.ts`.
+- A ref guard plus a disabled "Placing order..." button stops double submits; `createOrder` is called once.
+- On failure the cart and form stay as they were and the server message shows in an alert; pressing Place order again retries.
+- On success the cart for that temple and the form draft are cleared, `orders` queries are refreshed, and the confirmation (order number, counter, date, total) is kept in session storage until "Place another order".
 
 ### P4: Add orders list for counter staff
 List orders in pages, filter by collection date and status, search by phone, and cancel an order after confirming.

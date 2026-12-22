@@ -25,3 +25,7 @@ export function loadOrderDraft(templeId: string): OrderFormInput {
 export function saveOrderDraft(templeId: string, values: OrderFormInput) {
   localStorage.setItem(draftKey, JSON.stringify({ ...values, templeId }))
 }
+
+export function clearOrderDraft() {
+  localStorage.removeItem(draftKey)
+}

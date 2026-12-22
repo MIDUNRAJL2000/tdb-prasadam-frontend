@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { useForm, type FieldError } from 'react-hook-form'
+import type { Order } from '../../api/types'
 import { Button } from '../../components/Button'
 import { Card } from '../../components/Card'
 import { Skeleton } from '../../components/Skeleton'
@@ -9,11 +10,12 @@ import { todayIso } from '../../lib/format'
 import { useCartLines } from '../cart/cartStore'
 import { loadOrderDraft, saveOrderDraft } from './orderDraft'
 import { orderSchema, type OrderFormInput, type OrderFormValues } from './orderSchema'
+import { usePlaceOrder } from './usePlaceOrder'
 import { useCounters } from './useCounters'
 
 interface OrderFormProps {
   templeId: string
-  onSubmit: (values: OrderFormValues) => void
+  onPlaced: (order: Order) => void
 }
 
 const inputClasses =
@@ -50,9 +52,10 @@ function Field({ name, label, error, children }: FieldProps) {
   )
 }
 
-export function OrderForm({ templeId, onSubmit }: OrderFormProps) {
+export function OrderForm({ templeId, onPlaced }: OrderFormProps) {
   const lines = useCartLines(templeId)
   const countersQuery = useCounters(templeId)
+  const { placeOrder, isPending, error } = usePlaceOrder(templeId, onPlaced)
   const [showEmptyCart, setShowEmptyCart] = useState(false)
   const {
     register,
@@ -77,7 +80,7 @@ export function OrderForm({ templeId, onSubmit }: OrderFormProps) {
     const cartIsEmpty = lines.length === 0
     setShowEmptyCart(cartIsEmpty)
     return handleSubmit((values) => {
-      if (!cartIsEmpty) onSubmit(values)
+      if (!cartIsEmpty) placeOrder(values)
     })(event)
   }
 
@@ -145,7 +148,14 @@ export function OrderForm({ templeId, onSubmit }: OrderFormProps) {
             Add at least one prasadam item to your cart before ordering.
           </p>
         )}
-        <Button type="submit">Place order</Button>
+        {error && !isPending && (
+          <p role="alert" className="text-danger">
+            Could not place the order. {error.message}
+          </p>
+        )}
+        <Button type="submit" disabled={isPending}>
+          {isPending ? 'Placing order...' : 'Place order'}
+        </Button>
       </form>
     </Card>
   )
