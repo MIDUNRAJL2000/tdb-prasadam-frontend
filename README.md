@@ -55,6 +55,7 @@ src/
 
 ### P1: Add temple items list with search
 Pick a temple, see its active prasadam items with prices, search by name, with loading, no-match and error states.
+- Pull request: [#6](https://github.com/MIDUNRAJL2000/tdb-prasadam-frontend/pull/6)
 - Code: `src/features/items/`, page `src/features/order/OrderPage.tsx`.
 - The selected temple and search live in the URL (`?temple=ettumanoor&q=pay`), so a refresh keeps them. An unknown or missing temple falls back to the first one.
 - Inactive items are hidden. Search is a trimmed, case-insensitive substring match on the name.
