@@ -1,0 +1,18 @@
+@theme {
+  --color-surface: #ffffff;
+  --color-canvas: #fdf8f1;
+  --color-ink: #1c1917;
+  --color-muted: #57534e;
+  --color-line: #78716c;
+  --color-brand: #9a3412;
+  --color-brand-strong: #7c2d12;
+  --color-brand-soft: #ffedd5;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fee2e2;
+  --color-success: #166534;
+  --color-success-soft: #dcfce7;
+  --color-focus: #1d4ed8;
+  --radius-card: 0.75rem;
+  --shadow-card: 0 1px 3px rgb(28 25 23 / 0.12);
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
